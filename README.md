@@ -1,6 +1,13 @@
 # Weather CLI
 
-A simple command-line tool to get weather information for a given location.
+A simple command-line tool to get current weather for any location using wttr.in.
+
+## Features
+
+- Get current weather for a city or location
+- Supports IP-based auto-detection (if no argument given)
+- Lightweight and fast
+- No API key required
 
 ## Installation
 
@@ -11,29 +18,34 @@ pip install weather-cli
 ## Usage
 
 ```bash
-weather <location>
-```
+# Get weather for current location (based on IP)
+weather
 
-Example:
-
-```bash
+# Get weather for a specific city
 weather London
-```
-
-Output:
-
-```
-London: +22°C ☀️
+weather "New York"
+weather Tokyo,JP
 ```
 
 ## Development
 
-To install in development mode:
+### Setup
 
 ```bash
+# Clone the repository
+git clone https://github.com/brucestudios/weather-cli.git
+cd weather-cli
+
+# Install in development mode
 pip install -e .
+```
+
+### Running Tests
+
+```bash
+pytest
 ```
 
 ## License
 
-MIT
+MIT License - see [LICENSE](LICENSE) file for details.
