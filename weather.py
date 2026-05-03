@@ -1,24 +1,33 @@
 #!/usr/bin/env python3
-import sys
-import requests
+"""
+weather-cli: A simple command-line tool to get weather information.
 
-def get_weather(city):
-    """Fetch weather for a given city using wttr.in."""
-    url = f"https://wttr.in/{city}?format=3"
+Usage:
+    weather.py [location]
+
+If no location is provided, it defaults to the current location (based on IP).
+"""
+
+import sys
+import urllib.request
+import urllib.error
+
+def get_weather(location=""):
+    """Fetch weather from wttr.in for the given location."""
+    # wttr.in format: https://wttr.in/:location?format=3
+    # format=3 gives a compact one-line output: "Location: +Temperature +Weather condition"
+    url = f"http://wttr.in/{location}?format=3" if location else "http://wttr.in/?format=3"
     try:
-        response = requests.get(url, timeout=10)
-        response.raise_for_status()
-        return response.text.strip()
-    except requests.RequestException as e:
+        with urllib.request.urlopen(url) as response:
+            return response.read().decode('utf-8').strip()
+    except urllib.error.URLError as e:
         return f"Error fetching weather: {e}"
 
 def main():
-    if len(sys.argv) < 2:
-        print("Usage: python weather.py <city>")
-        sys.exit(1)
-    city = " ".join(sys.argv[1:])
-    weather = get_weather(city)
-    print(weather)
+    # Get location from command line argument, if provided
+    location = sys.argv[1] if len(sys.argv) > 1 else ""
+    weather_info = get_weather(location)
+    print(weather_info)
 
 if __name__ == "__main__":
     main()
